@@ -1,9 +1,7 @@
 ## Group members
 
 | Mohammad Hmaid | 1230302 |
-----------------------------
 | Yehya Salem    | 1222545 |
-----------------------------
 
 # Meal Planner
 <img width="1917" height="1078" alt="Screenshot 2026-12-03 194646" src="https://github.com/user-attachments/assets/87e2de2c-c506-47e6-a19c-771bb611534c" />
