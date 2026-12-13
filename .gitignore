@@ -1,6 +1,11 @@
+# Dependencies and generated output
 node_modules/
 dist/
+coverage/
+npm-debug.log*
+.local/
+
+# Local configuration and credentials
 .env
 .env.*
 !.env.example
-.local/

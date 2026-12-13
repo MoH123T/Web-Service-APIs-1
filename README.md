@@ -1,7 +1,6 @@
 ## Group members
 
 | Mohammad Hmaid | 1230302 |
-
 | Yehya Salem    | 1222545 |
 
 # Meal Planner
@@ -19,9 +18,21 @@ The browser saves the plan and ingredient checklists in `localStorage`.
 
 [TheMealDB](https://www.themealdb.com/api.php) provides ingredients, recipe search results, and full recipe details. It is listed in the [Public APIs catalog](https://github.com/public-apis/public-apis#food--drink). Its free API filters recipes by one main ingredient per request.
 
-## Run locally
+MyMemory free api version is used to translate cooking instructions from English to Arabic. [MyMemory Translation API](https://mymemory.translated.net/doc/spec.php)
 
-Use Node.js 22.12 or newer and npm. From the repository root in PowerShell, run the following commands.
+## Run Instructions
+
+Check if node,npm are installed.
+
+```powershell
+node --version
+npm --version
+```
+if not installed , install them from the offical site.
+
+Install Node.js 22.12 or newer using the Windows installer (`.msi`). Keep npm selected in the installer, then open a new PowerShell window. [Download Node.js](https://nodejs.org/en/download)
+
+After verifying they are installed run in order from the root of the repo.
 
 ```powershell
 cd assignment1
@@ -29,6 +40,3 @@ Copy-Item .env.example .env.local
 npm ci
 npm run dev
 ```
-
-Open the address Vite shows. Use `npm run build` to create a production build. The `.env.local` file is ignored by Git. It uses TheMealDB’s public educational key. Vite exposes `VITE_` variables in the browser, so only use those variables for public settings.
-

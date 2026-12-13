@@ -27,9 +27,18 @@ button:disabled { cursor: default; opacity: 0.63; }
   align-items: center;
 }
 .header-inner { justify-content: space-between; min-height: 4.6rem; gap: 1rem; }
-.wordmark { gap: 0.65rem; font-weight: 750; font-size: 1.15rem; }
+.wordmark {
+  gap: 0.65rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 750;
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+.wordmark:hover { color: var(--green-dark); }
 .brand-icon { display: block; width: 2.25rem; height: 2.25rem; }
-nav { gap: 0.35rem; }
+nav { gap: 0.35rem; flex-wrap: wrap; }
 nav button {
   gap: 0.45rem;
   padding: 0.6rem 0.85rem;
@@ -46,6 +55,8 @@ h1, h2, h3, p { margin: 0; }
 h1 { font-size: clamp(2rem, 5vw, 3.45rem); line-height: 1.06; letter-spacing: -0.05em; }
 h2 { font-size: 1.45rem; line-height: 1.2; letter-spacing: -0.025em; }
 h3 { font-size: 1rem; line-height: 1.25; }
+[dir="rtl"] h1, [dir="rtl"] h2 { letter-spacing: normal; line-height: 1.3; }
+[dir="rtl"] .directional-icon { transform: scaleX(-1); }
 .muted { color: var(--muted); }
 
 .button, .icon-button {
@@ -95,7 +106,7 @@ h3 { font-size: 1rem; line-height: 1.25; }
   border-radius: 0.45rem;
   background: var(--white);
 }
-.search-field > svg { flex-shrink: 0; margin-left: 0.75rem; color: var(--green); }
+.search-field > svg { flex-shrink: 0; margin-inline-start: 0.75rem; color: var(--green); }
 .search-field input {
   min-width: 0;
   width: 100%;
@@ -130,7 +141,7 @@ h3 { font-size: 1rem; line-height: 1.25; }
   border: 1px solid var(--border);
   border-radius: 0.65rem;
   background: var(--white);
-  text-align: left;
+  text-align: start;
   overflow: hidden;
   cursor: pointer;
 }
@@ -182,6 +193,7 @@ h3 { font-size: 1rem; line-height: 1.25; }
   padding: 1rem 1.25rem;
 }
 .dialog-heading .muted { margin-top: 0.3rem; font-size: 0.9rem; }
+.dialog-actions { display: flex; align-items: center; flex-shrink: 0; gap: 0.4rem; }
 .dialog-body { padding: 1.25rem; }
 .recipe-detail { display: grid; grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr); align-items: start; gap: 1.1rem; }
 .detail-photo { aspect-ratio: 1; border-radius: 0.55rem; }
@@ -204,10 +216,11 @@ h3 { font-size: 1rem; line-height: 1.25; }
 .shopping-list { border: 1px solid var(--border); background: var(--green-light); border-radius: 0.5rem; padding: 0.55rem 0.8rem; margin-top: 1rem; }
 .shopping-list summary { cursor: pointer; font-weight: 650; }
 .shopping-list summary svg { vertical-align: -0.25em; margin-inline: 0.15rem 0.4rem; }
-.shopping-list ul { padding-left: 1.25rem; margin-block: 0.45rem; }
-.shopping-list li span { margin-left: 0.6rem; }
+.shopping-list ul { padding-inline-start: 1.25rem; margin-block: 0.45rem; }
+.shopping-list li span { margin-inline-start: 0.6rem; }
 .instructions { margin-top: 1rem; }
 .instructions p { margin-top: 0.4rem; white-space: pre-line; }
+.instructions [dir="rtl"] { line-height: 1.8; }
 .dialog-footer { bottom: 0; border-top: 1px solid var(--border); padding: 0.7rem 1.25rem; }
 .add-form, .move-form { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
 input[type="date"] { min-height: 2.55rem; min-width: 0; padding: 0.35rem 0.55rem; color: inherit; border: 1px solid var(--border); border-radius: 0.45rem; background: var(--white); }
@@ -222,11 +235,65 @@ input[type="date"] { min-height: 2.55rem; min-width: 0; padding: 0.35rem 0.55rem
 .week-toolbar h2 { gap: 0.5rem; font-size: 1.2rem; }
 .week-toolbar h2 svg { color: var(--green); }
 .week-controls { gap: 0.35rem; }
+.calendar-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 0.65rem; }
+.calendar-view[aria-pressed="true"] { background: var(--green-light); color: var(--green-dark); border-color: var(--green); }
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.7rem;
+  background: var(--border);
+  overflow: hidden;
+}
+.month-weekday { padding: 0.4rem 0; text-align: center; font-weight: 650; font-size: 0.82rem; background: var(--white); }
+.month-padding { background: #f2f5f2; }
+.month-day {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.22rem;
+  min-height: 5.4rem;
+  min-width: 0;
+  padding: clamp(0.2rem, 1vw, 0.6rem);
+  border: 0;
+  text-align: start;
+  background: var(--white);
+  cursor: pointer;
+}
+.month-day:hover, .month-day[aria-pressed="true"] { background: var(--green-light); }
+.month-day[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--green); }
+.month-day:focus-visible { outline-offset: -3px; }
+.month-day[aria-current="date"] time { color: var(--green-dark); font-weight: 800; text-decoration: underline; }
+.month-meal-name { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.75rem; }
+.calendar-pdf { color: #152a20; background: #fff; font: 12px/1.4 Arial, sans-serif; }
+.calendar-pdf h1 { margin-bottom: 0.15rem; font-size: 24px; letter-spacing: normal; }
+.calendar-pdf h2 { margin-bottom: 0.8rem; font-size: 17px; letter-spacing: normal; }
+.calendar-pdf h3 { font-size: 13px; margin-bottom: 0.2rem; }
+.calendar-pdf ul { list-style: none; margin: 0; padding: 0; }
+.pdf-meal { display: flex; align-items: center; gap: 5px; margin-top: 4px; }
+.pdf-meal img { width: 34px; height: 34px; object-fit: cover; flex-shrink: 0; }
+.pdf-month-row .pdf-meal img { width: 24px; height: 24px; }
+.pdf-month-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.pdf-month-row > strong { text-align: center; padding: 0.35rem; }
+.pdf-day { border: 1px solid #d9e1dd; padding: 0.45rem; overflow-wrap: anywhere; }
+.pdf-month-row .pdf-day { min-height: 4.2rem; }
+.calendar-print-report { display: none; }
+@page calendar-week { size: A4 portrait; margin: 10mm; }
+@page calendar-month { size: A4 landscape; margin: 10mm; }
+@media print {
+  body:has(> .calendar-print-report) > :not(.calendar-print-report) { display: none !important; }
+  .calendar-print-report { display: block; }
+  .calendar-print-week { page: calendar-week; }
+  .calendar-print-month { page: calendar-month; }
+  .calendar-print-report :is(.pdf-day, .pdf-month-row) { break-inside: avoid; }
+}
 .plan-notice { justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem; padding: 0.75rem 1rem; border-radius: 0.5rem; background: var(--green-light); }
 .week-days { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--white); overflow: hidden; }
 .plan-day { display: grid; grid-template-columns: 11rem minmax(0, 1fr); border-bottom: 1px solid var(--border); }
 .plan-day:last-child { border-bottom: 0; }
-.day-heading { align-items: start; justify-content: center; flex-direction: column; gap: 0.16rem; padding: 0.85rem 1rem; border-right: 1px solid var(--border); }
+.day-heading { align-items: start; justify-content: center; flex-direction: column; gap: 0.16rem; padding: 0.85rem 1rem; border-inline-end: 1px solid var(--border); }
 .today .day-heading { background: var(--green-light); }
 .past-day .day-heading { background: #f2f5f2; }
 .day-heading time, .day-heading > span, .empty-day { color: var(--muted); font-size: 0.85rem; }
@@ -250,7 +317,7 @@ input[type="date"] { min-height: 2.55rem; min-width: 0; padding: 0.35rem 0.55rem
   font-weight: 650;
 }
 .ingredient-status { font-size: 0.83rem; }
-.planned-recipe { border: 0; padding: 0; background: transparent; cursor: pointer; text-align: left; font-weight: 650; gap: 0.55rem; }
+.planned-recipe { border: 0; padding: 0; background: transparent; cursor: pointer; text-align: start; font-weight: 650; gap: 0.55rem; }
 .planned-recipe:hover { text-decoration: underline; }
 .planned-photo { width: 3.2rem; flex-shrink: 0; aspect-ratio: 1; border-radius: 0.35rem; }
 .planned-actions .icon-button[aria-pressed="true"] { background: var(--green-light); }
@@ -275,7 +342,7 @@ input[type="date"] { min-height: 2.55rem; min-width: 0; padding: 0.35rem 0.55rem
   .dialog-heading, .dialog-body { padding: 0.8rem; }
   .dialog-footer { padding-inline: 0.8rem; }
   .plan-day { grid-template-columns: 1fr; }
-  .day-heading { flex-direction: row; align-items: baseline; justify-content: start; border-right: 0; padding: 0.5rem 0.75rem; }
+  .day-heading { flex-direction: row; align-items: baseline; justify-content: start; border-inline-end: 0; padding: 0.5rem 0.75rem; }
   .planned-photo { width: 2.4rem; }
 }
 @media (max-width: 24rem) {

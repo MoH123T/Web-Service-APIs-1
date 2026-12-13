@@ -1,4 +1,4 @@
-// Saves the weekly plan and ingredient checklists on this browser.
+// Saves the meal calendar and ingredient checklists in this browser.
 const storageKey = 'meal-planner.v1';
 
 export function readPlanner() {
